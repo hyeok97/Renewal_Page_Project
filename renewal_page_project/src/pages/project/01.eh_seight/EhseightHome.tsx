@@ -401,7 +401,7 @@ export default function EhseightHome() {
                 <p>
                   <strong>무료배송</strong> 조건을 달성했어요!
                 </p>
-              ) : (
+              ) : ( 
                 <p>
                   <strong>{formatPrice(remainingForFreeShipping)}</strong> 더 담으면 무료배송!
                 </p>
