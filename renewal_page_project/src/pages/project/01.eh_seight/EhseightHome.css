@@ -1,0 +1,3576 @@
+/* 에세잇(Eh Seight) 여성 매거진 리뉴얼 스타일 */
+.eh-shell {
+  --bg-page: #ffffff;
+  --bg-soft: #fbf8f7;
+  --bg-sand: #f4eeec;
+  --ink-main: #231d1f;
+  --ink-muted: #695d61;
+  --ink-subtle: #96898e;
+  --accent: #542c3b;
+  --accent-hover: #743e52;
+  --rose-soft: #e9dadd;
+  --border-light: #ece3e6;
+  --sidebar-w: 252px;
+  font-family: Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  color: var(--ink-main);
+  background: var(--bg-page);
+  min-height: 100vh;
+}
+
+.eh-shell *,
+.eh-shell *::before,
+.eh-shell *::after {
+  box-sizing: border-box;
+}
+
+.eh-shell a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.eh-shell button,
+.eh-shell input,
+.eh-shell select {
+  font: inherit;
+}
+
+.eh-shell button {
+  cursor: pointer;
+}
+
+/* 상단 혜택 바 */
+.eh-promo-bar {
+  position: relative;
+  z-index: 60;
+  background: var(--accent);
+  color: #fff;
+  padding: 9px 44px 9px 16px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eh-promo-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.eh-promo-inner p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.eh-promo-badge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.eh-promo-link {
+  background: #fff;
+  color: var(--accent);
+  border: 0;
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.eh-promo-close {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  padding: 4px;
+}
+
+/* 레이아웃 */
+.eh-layout {
+  display: flex;
+  min-height: calc(100vh - 36px);
+}
+
+.eh-sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: rgba(251, 248, 247, 0.96);
+  backdrop-filter: blur(14px);
+  border-right: 1px solid var(--border-light);
+  z-index: 40;
+}
+
+.eh-sidebar-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 22px 22px;
+  overflow-y: auto;
+}
+
+.eh-mag-issue-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--rose-soft);
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+
+.eh-brand-block {
+  display: flex;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.eh-brand-wordmark {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--ink-main);
+}
+
+.eh-brand-wordmark span {
+  color: #b46e84;
+}
+
+.eh-util-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.eh-util-grid button,
+.eh-util-grid a {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  text-align: left;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.eh-util-grid button:hover,
+.eh-util-grid a:hover {
+  color: var(--accent);
+}
+
+.eh-badge-count {
+  font-style: normal;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 99px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* 사이드바 한글 아코디언 메뉴 */
+.eh-side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eh-shell .eh-store-trigger {
+  font-weight: 700;
+}
+
+.eh-acc-trigger {
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 9px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-main);
+}
+
+.eh-acc-trigger.is-open,
+.eh-acc-trigger:hover {
+  color: var(--accent);
+}
+
+.eh-acc-icon {
+  font-size: 14px;
+  color: var(--ink-subtle);
+}
+
+.eh-acc-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0 10px 12px;
+  border-left: 1.5px solid var(--rose-soft);
+  gap: 7px;
+}
+
+.eh-acc-panel a {
+  font-size: 13px;
+  color: var(--ink-muted);
+  padding: 2px 0;
+  transition: color 0.15s;
+}
+
+.eh-acc-panel a:hover,
+.eh-acc-panel a.is-active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.eh-side-link {
+  padding: 9px 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-main);
+}
+
+.eh-side-link:hover,
+.eh-side-link.is-active {
+  color: var(--accent);
+}
+
+.eh-sidebar-bottom {
+  padding-top: 18px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eh-sns-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.eh-sns-row a {
+  border-radius: 99px;
+  border: 1px solid var(--border-light);
+  background: #fff;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: all 0.2s;
+}
+
+.eh-sns-row a:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.eh-back-project {
+  font-size: 12px;
+  color: var(--ink-subtle);
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+
+.eh-back-project:hover {
+  color: var(--accent);
+}
+
+/* 메인 영역 */
+.eh-main-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.eh-main {
+  position: relative;
+}
+
+/* 우측 매거진 인디케이터 */
+.eh-anchor-dots {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eh-dot-btn {
+  background: none;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 2px;
+}
+
+.eh-dot-label {
+  background: rgba(35, 29, 31, 0.88);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 4px;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: all 0.2s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.eh-dot-btn:hover .eh-dot-label,
+.eh-dot-btn.is-active .eh-dot-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.eh-dot-circle {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(84, 44, 59, 0.55);
+  background: rgba(255, 255, 255, 0.8);
+  transition: all 0.2s;
+}
+
+.eh-dot-btn.is-active .eh-dot-circle {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.3);
+}
+
+/* ANCHOR 1: 여성 잡지 커버 (매거진 마스트헤드 + 풀스크린 화보) */
+.eh-mag-cover {
+  position: relative;
+  min-height: calc(100vh - 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 52px 52px;
+  overflow: hidden;
+  background: #e9dadd;
+}
+
+.eh-mag-cover-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 20%;
+}
+
+.eh-mag-cover-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 20, 23, 0.58) 0%,
+    rgba(28, 20, 23, 0.25) 36%,
+    rgba(28, 20, 23, 0.78) 100%
+  );
+}
+
+.eh-mag-masthead {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  padding-bottom: 16px;
+}
+
+.eh-masthead-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.eh-masthead-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(32px, 5.2vw, 72px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-align: center;
+}
+
+.eh-masthead-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: #f3dce2;
+}
+
+.eh-mag-cover-body {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+  margin: 48px auto 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.eh-mag-cover-copy {
+  max-width: 580px;
+  color: #fff;
+}
+
+.eh-eyebrow-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.eh-mag-cover-copy h1 {
+  font-size: clamp(36px, 4.4vw, 60px);
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+  margin: 0 0 14px;
+  font-weight: 700;
+}
+
+.eh-mag-cover-copy h1 em {
+  font-style: normal;
+  font-weight: 300;
+  color: #f4dde3;
+}
+
+.eh-cover-lead {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 20px;
+}
+
+/* 잡지 표지 목차 티저 */
+.eh-cover-toc {
+  list-style: none;
+  padding: 14px 16px;
+  margin: 0 0 24px;
+  background: rgba(20, 14, 16, 0.45);
+  backdrop-filter: blur(8px);
+  border-left: 3px solid #f4dde3;
+  border-radius: 0 8px 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.eh-cover-toc li {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.eh-cover-toc li:hover {
+  color: #f4dde3;
+}
+
+.eh-cover-toc b {
+  font-family: Georgia, serif;
+  color: #f4dde3;
+  margin-right: 8px;
+}
+
+.eh-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.eh-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+  padding: 14px 24px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+
+.eh-btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.eh-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 14px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.eh-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.eh-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: var(--ink-main);
+  border: 1px solid var(--border-light);
+  padding: 14px 22px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.eh-btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.eh-btn-full {
+  width: 100%;
+}
+
+/* 표지 착용 아이템 카드 */
+.eh-quick-look-card {
+  width: 344px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24);
+}
+
+.eh-quick-look-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.eh-quick-look-head span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.eh-quick-look-head strong {
+  font-size: 14px;
+  color: var(--ink-main);
+}
+
+.eh-quick-look-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eh-quick-look-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eh-quick-look-item img {
+  width: 54px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.eh-quick-look-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.eh-quick-look-meta a {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+.eh-quick-look-meta a:hover {
+  color: var(--accent);
+}
+
+.eh-mini-add {
+  background: var(--bg-sand);
+  color: var(--accent);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.eh-mini-add:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ANCHOR 2 & 3: 매거진 양면 스프레드 (look2.png, look3.png 전체 활용) */
+.eh-spread-section {
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.eh-spread-visual {
+  position: relative;
+  height: 76vh;
+  min-height: 480px;
+  max-height: 760px;
+  overflow: hidden;
+  background: #e9e2df;
+}
+
+.eh-spread-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.eh-spread-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 65%, rgba(25, 18, 20, 0.35));
+  pointer-events: none;
+}
+
+.eh-spread-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.eh-hotspot-btn {
+  pointer-events: auto;
+  position: absolute;
+  bottom: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 0;
+  padding: 9px 15px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-main);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+  transition: transform 0.2s;
+}
+
+.eh-hotspot-btn:hover {
+  transform: translateY(-2px);
+}
+
+.eh-hotspot-left {
+  left: 32px;
+}
+
+.eh-hotspot-right {
+  right: 32px;
+}
+
+.eh-hotspot-btn em {
+  font-style: normal;
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.eh-hotspot-btn b {
+  color: var(--accent);
+  font-size: 11px;
+}
+
+/* 잡지 에디토리얼 칼럼 */
+.eh-spread-editorial {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 44px 40px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.eh-article-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.eh-article-badge span {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.eh-article-badge em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  color: #a16578;
+}
+
+.eh-spread-article h2 {
+  font-size: 28px;
+  line-height: 1.32;
+  letter-spacing: -0.04em;
+  margin: 0 0 14px;
+  white-space: pre-line;
+}
+
+.eh-editor-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.eh-spread-shop-box {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.eh-box-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.eh-split-mini-products {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eh-split-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-soft);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.eh-split-chip img {
+  width: 44px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.eh-split-chip > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.eh-split-chip a {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eh-split-chip span {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.eh-split-chip button {
+  background: #fff;
+  color: var(--accent);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.eh-split-chip button:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ANCHOR 4: 데이터랩 트렌드 리포트 + 베스트 + 스토어 */
+.eh-store-section {
+  padding: 80px 0 96px;
+  background: #fff;
+}
+
+.eh-section-container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.eh-overline {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #a16578;
+  margin-bottom: 8px;
+}
+
+.eh-trend-report {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 36px;
+  margin-bottom: 72px;
+}
+
+.eh-trend-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.eh-trend-head h2,
+.eh-best-header h2,
+.eh-quick-store-head h2 {
+  font-size: 28px;
+  letter-spacing: -0.04em;
+  margin: 0 0 8px;
+}
+
+.eh-trend-head p,
+.eh-best-header p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.eh-trend-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.eh-trend-card {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.2s;
+}
+
+.eh-trend-card:hover {
+  border-color: var(--accent);
+}
+
+.eh-trend-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eh-trend-rank {
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.eh-trend-change {
+  font-size: 11px;
+  font-weight: 600;
+  color: #a16578;
+}
+
+.eh-trend-card strong {
+  font-size: 17px;
+  color: var(--ink-main);
+}
+
+.eh-trend-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.eh-trend-go {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.eh-best-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.eh-text-cta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  padding-bottom: 4px;
+  white-space: nowrap;
+}
+
+.eh-best-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 80px;
+}
+
+.eh-best-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.eh-best-thumb,
+.eh-product-thumb {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--bg-sand);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.eh-best-thumb img,
+.eh-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eh-rank-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.eh-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 4px;
+  background: #231d1f;
+  color: #fff;
+}
+
+.eh-badge-베스트 {
+  background: var(--accent);
+}
+
+.eh-badge-화보착장 {
+  background: #fff;
+  color: var(--accent);
+}
+
+.eh-hover-add {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink-main);
+  border: 1px solid var(--border-light);
+  padding: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 6px;
+}
+
+.eh-hover-add:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.eh-best-info {
+  padding: 18px 20px 22px;
+}
+
+.eh-cat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.eh-cat-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #a16578;
+}
+
+.eh-trend-pill {
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
+.eh-best-info h3,
+.eh-product-meta h3 {
+  font-size: 16px;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+}
+
+.eh-item-note {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  margin: 0 0 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.eh-price-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eh-price-line strong {
+  font-size: 15px;
+  color: var(--ink-main);
+}
+
+.eh-price-line s {
+  font-size: 12px;
+  color: var(--ink-subtle);
+}
+
+/* 퀵 스토어 & 필터 */
+.eh-quick-store-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.eh-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.eh-filter-pills button,
+.eh-filter-pills a {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  color: var(--ink-muted);
+  border-radius: 99px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.eh-filter-pills button:hover,
+.eh-filter-pills a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.eh-filter-pills button.is-active,
+.eh-filter-pills a.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.eh-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 20px;
+}
+
+.eh-product-meta {
+  padding-top: 14px;
+}
+
+/* 서브 페이지 공통 */
+.eh-subpage {
+  padding-top: 40px;
+  padding-bottom: 96px;
+  flex: 1;
+}
+
+.eh-breadcrumb {
+  font-size: 12px;
+  color: var(--ink-subtle);
+  margin-bottom: 24px;
+}
+
+.eh-breadcrumb a:hover {
+  color: var(--accent);
+}
+
+.eh-subpage-head {
+  text-align: center;
+  padding: 20px 0 42px;
+}
+
+.eh-subpage-head h1 {
+  font-size: 36px;
+  letter-spacing: -0.04em;
+  margin: 0 0 12px;
+}
+
+.eh-subpage-head p {
+  font-size: 15px;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.eh-shop-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.eh-sort-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 12px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.eh-sort-row select {
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 6px 12px;
+  background: #fff;
+  color: var(--ink-main);
+}
+
+/* 상품 상세 */
+.eh-detail-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.eh-detail-media img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--bg-sand);
+}
+
+.eh-detail-panel h1 {
+  font-size: 32px;
+  letter-spacing: -0.04em;
+  margin: 0 0 12px;
+}
+
+.eh-detail-desc {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  margin: 0 0 22px;
+}
+
+.eh-detail-price {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.eh-detail-price strong {
+  font-size: 24px;
+}
+
+.eh-detail-price s {
+  font-size: 15px;
+  color: var(--ink-subtle);
+}
+
+.eh-option-block {
+  margin-bottom: 20px;
+}
+
+.eh-option-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.eh-option-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.eh-option-chips button {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.eh-option-chips button.is-active {
+  border-color: var(--accent);
+  background: var(--bg-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.eh-detail-benefit {
+  background: var(--bg-soft);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 24px 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.eh-detail-benefit p {
+  margin: 4px 0;
+}
+
+.eh-detail-cta-row {
+  display: flex;
+  gap: 12px;
+}
+
+.eh-detail-cta-row .eh-btn-primary {
+  flex: 1;
+}
+
+/* 브랜드 소개 / 화보집 / 커뮤니티 */
+.eh-about-card {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 44px;
+  align-items: center;
+  background: var(--bg-soft);
+  padding: 36px;
+  border-radius: 12px;
+}
+
+.eh-about-card img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 8px;
+}
+
+.eh-about-card h2 {
+  font-size: 28px;
+  margin: 0 0 14px;
+  letter-spacing: -0.03em;
+}
+
+.eh-about-card p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink-muted);
+  margin: 0 0 24px;
+}
+
+.eh-collection-list {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.eh-collection-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.eh-collection-head h2 {
+  font-size: 24px;
+  margin: 0;
+  white-space: pre-line;
+}
+
+.eh-review-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.eh-review-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 22px;
+}
+
+.eh-review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.eh-review-top span {
+  color: #c98a4b;
+  font-size: 13px;
+}
+
+.eh-review-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  margin: 0 0 16px;
+}
+
+.eh-review-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-subtle);
+}
+
+.eh-empty-box {
+  background: var(--bg-soft);
+  border-radius: 10px;
+  padding: 64px 24px;
+  text-align: center;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* 푸터 */
+.eh-footer {
+  background: #2b2125;
+  color: #efe6e9;
+  padding: 52px 40px;
+}
+
+.eh-footer-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.eh-footer-brand .eh-brand-wordmark {
+  color: #fff;
+}
+
+.eh-footer-brand p {
+  margin: 8px 0 16px;
+  font-size: 13px;
+  color: #cbbbc0;
+}
+
+.eh-escrow-badge {
+  display: inline-flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.eh-escrow-badge small {
+  color: #cbbbc0;
+  font-size: 10px;
+}
+
+.eh-footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+  color: #cbbbc0;
+}
+
+.eh-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.eh-footer-links a:hover {
+  text-decoration: underline;
+}
+
+.eh-footer-info p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* 검색 모달 */
+.eh-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(25, 18, 20, 0.55);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 80px 20px 20px;
+}
+
+.eh-search-modal {
+  width: 100%;
+  max-width: 720px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+.eh-search-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.eh-search-modal-head button {
+  background: none;
+  border: 0;
+  font-size: 18px;
+}
+
+.eh-search-input-wrap {
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.eh-search-input-wrap input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  font-size: 16px;
+}
+
+.eh-search-clear {
+  background: none;
+  border: 0;
+  font-size: 12px;
+  color: var(--ink-subtle);
+}
+
+.eh-popular-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.eh-tag-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.eh-popular-tags button {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: var(--ink-main);
+}
+
+.eh-popular-tags button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.eh-search-hint {
+  font-size: 13px;
+  color: var(--ink-subtle);
+  text-align: center;
+  padding: 24px 0;
+}
+
+.eh-search-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.eh-search-card {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  align-items: center;
+}
+
+.eh-search-card:hover {
+  border-color: var(--accent);
+}
+
+.eh-search-card img {
+  width: 56px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.eh-search-card span {
+  display: block;
+  font-size: 10px;
+  color: #a16578;
+  font-weight: 700;
+}
+
+.eh-search-card strong {
+  display: block;
+  font-size: 13px;
+  margin: 3px 0;
+}
+
+.eh-search-card p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* 장바구니 드로어 */
+.eh-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(25, 18, 20, 0.48);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.eh-cart-drawer {
+  width: 100%;
+  max-width: 410px;
+  background: #fff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.16);
+}
+
+.eh-cart-head {
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eh-cart-head h2 {
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+
+.eh-cart-head span {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.eh-cart-head button {
+  background: none;
+  border: 0;
+  font-size: 18px;
+}
+
+.eh-shipping-meter {
+  background: var(--bg-soft);
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 12px;
+}
+
+.eh-shipping-meter p {
+  margin: 0 0 8px;
+}
+
+.eh-meter-track {
+  height: 6px;
+  background: #e6dce0;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.eh-meter-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.eh-cart-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eh-cart-empty {
+  margin: auto;
+  text-align: center;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eh-cart-item {
+  display: flex;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-light);
+  align-items: flex-start;
+}
+
+.eh-cart-item img {
+  width: 68px;
+  height: 86px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.eh-cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.eh-cart-item-info a {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.eh-cart-opt {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-subtle);
+  margin-bottom: 10px;
+}
+
+.eh-cart-item-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eh-qty-box {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+}
+
+.eh-qty-box button {
+  background: none;
+  border: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.eh-qty-box span {
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.eh-cart-remove {
+  background: none;
+  border: 0;
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
+.eh-cart-foot {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+
+.eh-cart-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.eh-cart-summary strong {
+  font-size: 18px;
+  color: var(--accent);
+}
+
+/* 토스트 */
+.eh-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  background: #231d1f;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 매거진 스포트라이트 뷰어 (컬러 클릭 전환 + 좌우 컨트롤) */
+.eh-spotlight-section-wrap {
+  margin-bottom: 76px;
+}
+
+.eh-spotlight-box {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.eh-spotlight-box.is-magazine-feature {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.eh-spotlight-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eh-stage-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.eh-stage-color-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-main);
+}
+
+.eh-stage-color-badge i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.eh-hanger-toggle {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 99px;
+  padding: 6px 13px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  transition: all 0.15s;
+}
+
+.eh-hanger-toggle.is-active,
+.eh-hanger-toggle:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.eh-stage-frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--bg-sand);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.eh-stage-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.eh-stage-ctrl {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  color: var(--ink-main);
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  transition: all 0.15s;
+}
+
+.eh-stage-ctrl:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.eh-ctrl-prev {
+  left: 14px;
+}
+
+.eh-ctrl-next {
+  right: 14px;
+}
+
+.eh-stage-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.eh-stage-thumbs button {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: var(--bg-sand);
+  opacity: 0.68;
+  transition: all 0.15s;
+}
+
+.eh-stage-thumbs button.is-active,
+.eh-stage-thumbs button:hover {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+.eh-stage-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.eh-spotlight-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.eh-panel-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #a16578;
+}
+
+.eh-panel-kicker em {
+  font-style: normal;
+  color: var(--ink-subtle);
+}
+
+.eh-panel-title {
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.eh-panel-summary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.eh-panel-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.eh-discount-badge {
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 4px;
+}
+
+.eh-panel-price-row strong {
+  font-size: 24px;
+  color: var(--ink-main);
+}
+
+.eh-panel-price-row s {
+  font-size: 14px;
+  color: var(--ink-subtle);
+}
+
+.eh-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eh-control-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.eh-control-head strong {
+  color: var(--ink-main);
+}
+
+.eh-color-swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.eh-color-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 99px;
+  padding: 7px 14px 7px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-main);
+  transition: all 0.15s;
+}
+
+.eh-color-btn:hover {
+  border-color: var(--accent);
+}
+
+.eh-color-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.eh-color-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+}
+
+/* 잡지 에디터/착용감/코디 탭 */
+.eh-info-tabs {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.eh-tab-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-soft);
+}
+
+.eh-tab-nav button {
+  background: none;
+  border: 0;
+  padding: 11px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  border-bottom: 2px solid transparent;
+}
+
+.eh-tab-nav button.is-active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  background: #fff;
+}
+
+.eh-tab-body {
+  padding: 16px;
+}
+
+.eh-point-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eh-point-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.eh-point-list strong {
+  color: var(--ink-main);
+}
+
+.eh-point-list span {
+  color: var(--ink-muted);
+}
+
+.eh-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.eh-spec-cell {
+  background: var(--bg-soft);
+  padding: 9px 12px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.eh-spec-cell span {
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
+.eh-spec-cell strong {
+  font-size: 12px;
+  color: var(--ink-main);
+}
+
+.eh-panel-cta-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.eh-shell .eh-panel-cta-row button,
+.eh-shell .eh-color-board-body .eh-btn-outline {
+  min-height: 52px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.eh-panel-cta-row .eh-btn-primary span {
+  flex-shrink: 0;
+}
+
+/* 카탈로그 컬러 점 & 할인 배지 */
+.eh-card-discount {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.eh-mini-swatches {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.eh-mini-swatches i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  display: inline-block;
+}
+
+/* 정적 매거진 스포트라이트 & 다분할 포토 보드 */
+.eh-featured-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.eh-stage-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eh-inline-ctrls {
+  display: inline-flex;
+  border: 1px solid var(--border-light);
+  border-radius: 99px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.eh-inline-ctrls button {
+  background: none;
+  border: 0;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-main);
+}
+
+.eh-inline-ctrls button + button {
+  border-left: 1px solid var(--border-light);
+}
+
+.eh-inline-ctrls button:hover {
+  background: var(--bg-sand);
+  color: var(--accent);
+}
+
+.eh-stage-editorial-layout {
+  display: grid;
+  grid-template-columns: 1fr 88px;
+  gap: 12px;
+  align-items: start;
+}
+
+.eh-stage-side-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eh-stage-side-strip button {
+  position: relative;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: var(--bg-sand);
+}
+
+.eh-stage-side-strip button.is-active {
+  border-color: var(--accent);
+}
+
+.eh-stage-side-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.eh-stage-side-strip span {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: rgba(35, 29, 31, 0.78);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.eh-mirror-coordi-box {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eh-mirror-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.eh-mirror-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.eh-mirror-row p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+/* 상세 페이지: 현재 상품 컬러별 정적 룩북 보드 */
+.eh-color-board-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.eh-color-board-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.eh-color-board-img {
+  aspect-ratio: 3 / 4;
+  background: var(--bg-sand);
+}
+
+.eh-color-board-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.eh-color-board-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.eh-color-board-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.eh-board-story,
+.eh-board-coordi {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.eh-board-coordi {
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: auto;
+  padding-bottom: 8px;
+}
+
+@media (max-width: 900px) {
+  .eh-stage-editorial-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .eh-stage-side-strip {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .eh-stage-side-strip button {
+    width: 72px;
+    flex-shrink: 0;
+  }
+
+  .eh-color-board-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 정적 매거진 에디토리얼 스프레드 (컬러별·코디별 분리 재구성) */
+.eh-editorial-spread {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.eh-editorial-spread.is-main-preview {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 36px;
+  gap: 44px;
+}
+
+.eh-spread-summary-grid {
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.eh-summary-book-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eh-book-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+}
+
+.eh-book-caption {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-main);
+}
+
+.eh-book-counter {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.eh-book-stage {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--bg-sand);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.eh-book-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.eh-book-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink-main);
+  font-size: 24px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.eh-book-arrow:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.eh-arrow-prev {
+  left: 14px;
+}
+
+.eh-arrow-next {
+  right: 14px;
+}
+
+.eh-book-thumb-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.eh-book-thumb {
+  position: relative;
+  width: 68px;
+  flex-shrink: 0;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 2px solid var(--border-light);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-sand);
+  opacity: 0.72;
+}
+
+.eh-book-thumb.is-active,
+.eh-book-thumb:hover {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+.eh-book-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.eh-book-thumb span {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  background: rgba(35, 29, 31, 0.82);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.eh-summary-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eh-static-points {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eh-static-point-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.eh-static-point-item strong {
+  color: var(--ink-main);
+  font-size: 13px;
+}
+
+.eh-static-point-item span {
+  color: var(--ink-muted);
+  padding-left: 8px;
+}
+
+.eh-quick-order-box {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eh-order-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eh-order-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* 분리된 컬러 아카이브 & 코디 스타일링 북 */
+.eh-separated-block {
+  padding-top: 36px;
+  border-top: 1px solid var(--border-light);
+}
+
+.eh-sub-block-head {
+  margin-bottom: 24px;
+}
+
+.eh-sub-block-head h3 {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  margin: 0 0 8px;
+}
+
+.eh-sub-block-head p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.eh-color-board-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 360px));
+}
+
+.eh-color-board-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.eh-color-board-grid.cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.eh-coordi-board-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.eh-coordi-board-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 440px));
+}
+
+.eh-coordi-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.eh-coordi-img {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--bg-sand);
+}
+
+.eh-coordi-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.eh-coordi-num {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(35, 29, 31, 0.86);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.eh-coordi-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.eh-coordi-body h4 {
+  font-size: 18px;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.eh-coordi-formula {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.eh-coordi-formula span {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.eh-coordi-formula strong {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-main);
+}
+
+.eh-coordi-body p {
+  margin: 0 0 auto;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  padding-bottom: 6px;
+}
+
+.eh-preview-more-bar {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 1024px) {
+  .eh-spread-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .eh-color-board-grid.cols-4,
+  .eh-color-board-grid.cols-3,
+  .eh-coordi-board-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .eh-editorial-spread.is-main-preview {
+    padding: 22px 16px;
+  }
+
+  .eh-color-board-grid.cols-2,
+  .eh-color-board-grid.cols-3,
+  .eh-color-board-grid.cols-4,
+  .eh-coordi-board-grid,
+  .eh-coordi-board-grid.cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 사계절 화보집 — 실제 양면 하드커버 책(Open Book) 레이아웃 */
+.eh-lookbook-head {
+  padding-bottom: 28px;
+}
+
+.eh-season-bookmarks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.eh-bookmark-tab {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  border-bottom: 3px solid var(--border-light);
+  border-radius: 10px 10px 4px 4px;
+  padding: 14px 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eh-bookmark-tab:hover {
+  border-color: var(--accent);
+}
+
+.eh-bookmark-tab.is-active {
+  background: #fff;
+  border-color: var(--accent);
+  border-bottom: 3px solid var(--accent);
+}
+
+.eh-bm-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.eh-bookmark-tab strong {
+  font-size: 15px;
+  color: var(--ink-main);
+}
+
+.eh-bookmark-tab small {
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 양장본 프레임과 겹쳐진 종이 페이지 단면 효과 */
+.eh-book-outer {
+  --book-tint: #fdf9f6;
+  --book-accent: #542c3b;
+  background: #e9e1dd;
+  padding: 16px 18px 20px;
+  border-radius: 16px;
+  box-shadow: 0 22px 48px rgba(35, 25, 29, 0.12);
+  margin-bottom: 72px;
+}
+
+.eh-open-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--book-tint);
+  border: 1px solid #dcd1cc;
+  border-radius: 8px;
+  /* 양옆과 아래에 실제 책 종이가 여러 장 겹쳐진 단면 표현 */
+  box-shadow:
+    -4px 4px 0 #f7f3f0,
+    -5px 5px 0 #d8ccc7,
+    4px 4px 0 #f7f3f0,
+    5px 5px 0 #d8ccc7,
+    0 12px 28px rgba(35, 25, 29, 0.1);
+  overflow: hidden;
+}
+
+/* 중앙 책등 제본선 그림자 */
+.eh-book-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 36px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(45, 30, 35, 0.06) 38%,
+    rgba(45, 30, 35, 0.16) 50%,
+    rgba(45, 30, 35, 0.06) 62%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+.eh-book-page {
+  padding: 28px 36px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 680px;
+}
+
+.eh-page-left {
+  border-right: 1px solid rgba(84, 44, 59, 0.1);
+}
+
+.eh-page-running-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-subtle);
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(84, 44, 59, 0.12);
+  margin-bottom: 18px;
+}
+
+.eh-page-photo-frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  max-height: 500px;
+  width: 100%;
+  margin: 0 auto;
+  background: #efe9e6;
+  border: 6px solid #fff;
+  box-shadow: 0 8px 24px rgba(35, 25, 29, 0.08);
+  overflow: hidden;
+}
+
+.eh-page-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.eh-book-side-flip {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink-main);
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eh-book-side-flip:hover {
+  background: var(--book-accent);
+  border-color: var(--book-accent);
+  color: #fff;
+}
+
+.eh-flip-prev {
+  left: 12px;
+}
+
+.eh-flip-next {
+  right: 12px;
+}
+
+.eh-page-film-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.eh-page-film-row button {
+  position: relative;
+  width: 56px;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+  opacity: 0.7;
+}
+
+.eh-page-film-row button.is-active,
+.eh-page-film-row button:hover {
+  border-color: var(--book-accent);
+  opacity: 1;
+}
+
+.eh-page-film-row img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.eh-page-film-row span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(35, 29, 31, 0.76);
+  color: #fff;
+  font-size: 9px;
+  padding: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eh-page-folio {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  margin-top: 16px;
+  border-top: 1px solid rgba(84, 44, 59, 0.12);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* 오른쪽 페이지 본문 */
+.eh-book-editorial-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: auto 0;
+}
+
+.eh-book-season-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.eh-book-season-badge span {
+  background: var(--book-accent);
+  color: #fff;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.eh-book-season-badge em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.eh-book-headline {
+  font-family: Georgia, 'Times New Roman', Pretendard, serif;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.38;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--ink-main);
+}
+
+.eh-book-story {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-muted);
+}
+
+.eh-book-divider {
+  height: 1px;
+  background: rgba(84, 44, 59, 0.12);
+}
+
+.eh-book-product-spec {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eh-book-prod-title-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eh-book-prod-title-row h3 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.eh-book-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.eh-book-price strong {
+  font-size: 19px;
+}
+
+.eh-book-price s {
+  font-size: 13px;
+  color: var(--ink-subtle);
+}
+
+.eh-book-prod-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.eh-book-color-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eh-book-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.eh-book-coordi-tip {
+  margin: 0;
+  font-size: 12px;
+  color: var(--book-accent);
+  background: var(--bg-soft);
+  padding: 7px 10px;
+  border-radius: 6px;
+}
+
+.eh-book-mini-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-light);
+}
+
+.eh-book-mini-specs > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  gap: 6px;
+}
+
+.eh-book-mini-specs span {
+  color: var(--ink-subtle);
+}
+
+.eh-book-mini-specs strong {
+  color: var(--ink-main);
+}
+
+.eh-book-cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 10px;
+}
+
+.eh-book-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 0 6px;
+}
+
+.eh-flip-btn {
+  background: #fff;
+  border: 1px solid #d5c8c3;
+  border-radius: 99px;
+  padding: 9px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-main);
+}
+
+.eh-flip-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.eh-flip-status {
+  font-size: 13px;
+  color: var(--ink-main);
+  text-align: center;
+}
+
+/* 하단 사계절 전체 목차 (Index) */
+.eh-seasons-index-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.eh-season-column {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.eh-season-col-head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.eh-season-col-head span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.eh-season-col-head h4 {
+  font-size: 18px;
+  margin: 4px 0 6px;
+}
+
+.eh-season-col-head p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.eh-season-col-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eh-toc-item-card {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.eh-toc-item-card:hover,
+.eh-toc-item-card.is-opened {
+  border-color: var(--accent);
+}
+
+.eh-toc-item-card.is-opened {
+  background: #fdf6f8;
+}
+
+.eh-toc-item-card img {
+  width: 52px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.eh-toc-item-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.eh-toc-page {
+  font-family: Georgia, serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.eh-toc-item-meta strong {
+  font-size: 12px;
+  color: var(--ink-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eh-toc-item-meta small {
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1100px) {
+  .eh-open-book {
+    grid-template-columns: 1fr;
+  }
+
+  .eh-book-spine {
+    display: none;
+  }
+
+  .eh-page-left {
+    border-right: 0;
+    border-bottom: 1px solid rgba(84, 44, 59, 0.14);
+  }
+
+  .eh-book-page {
+    min-height: auto;
+    padding: 24px 20px;
+  }
+
+  .eh-season-bookmarks,
+  .eh-seasons-index-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .eh-season-bookmarks,
+  .eh-seasons-index-grid,
+  .eh-book-cta-row {
+    grid-template-columns: 1fr;
+  }
+
+  .eh-book-bottom-bar {
+    flex-direction: column;
+  }
+}
+
+/* 모바일 헤더 & 드로어 */
+.eh-mobile-header {
+  display: none;
+}
+
+.eh-mobile-drawer-backdrop {
+  display: none;
+}
+
+@media (max-width: 1120px) {
+  .eh-mag-cover {
+    padding: 24px 28px 44px;
+  }
+
+  .eh-mag-cover-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .eh-quick-look-card {
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .eh-trend-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .eh-product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .eh-spread-editorial {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 900px) {
+  .eh-sidebar,
+  .eh-anchor-dots {
+    display: none;
+  }
+
+  .eh-mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 55;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    padding: 0 18px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .eh-mobile-header .eh-brand-wordmark {
+    font-size: 20px;
+  }
+
+  .eh-icon-btn {
+    background: none;
+    border: 0;
+    font-size: 20px;
+    padding: 6px;
+  }
+
+  .eh-mobile-utils {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .eh-cart-pill {
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 99px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .eh-mobile-drawer-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(25, 18, 20, 0.45);
+  }
+
+  .eh-mobile-drawer {
+    width: 280px;
+    height: 100%;
+    background: var(--bg-soft);
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.15);
+  }
+
+  .eh-masthead-meta {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .eh-spread-visual {
+    height: 440px;
+    min-height: 0;
+  }
+
+  .eh-hotspot-left {
+    left: 14px;
+    bottom: 66px;
+  }
+
+  .eh-hotspot-right {
+    right: 14px;
+    bottom: 16px;
+  }
+
+  .eh-trend-grid,
+  .eh-best-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .eh-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 14px;
+  }
+
+  .eh-detail-layout,
+  .eh-spotlight-box,
+  .eh-about-card,
+  .eh-review-list {
+    grid-template-columns: 1fr;
+  }
+
+  .eh-spotlight-box.is-magazine-feature {
+    padding: 20px 16px;
+  }
+
+  .eh-panel-cta-row {
+    grid-template-columns: 1fr;
+  }
+
+  .eh-section-container {
+    padding: 0 20px;
+  }
+
+  .eh-spread-editorial {
+    padding: 28px 20px;
+  }
+
+  .eh-trend-report {
+    padding: 24px 18px;
+  }
+
+  .eh-hover-add {
+    opacity: 1;
+    transform: none;
+  }
+
+  .eh-search-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================
+   버튼 글자 대비 보정
+   `.eh-shell a { color: inherit }` 가 링크형(<a>) 버튼의 글자색을
+   덮어쓰는 문제를 막기 위해 버튼 색상을 더 높은 우선순위로 고정
+   ========================================================== */
+.eh-shell .eh-btn-primary,
+.eh-shell a.eh-btn-primary,
+.eh-shell .eh-btn-primary span,
+.eh-shell .eh-btn-primary:hover,
+.eh-shell a.eh-btn-primary:hover,
+.eh-shell .eh-btn-primary:focus-visible {
+  color: #fffaf8;
+}
+
+.eh-shell .eh-btn-ghost,
+.eh-shell a.eh-btn-ghost {
+  color: #fff;
+}
+
+.eh-shell .eh-btn-outline,
+.eh-shell a.eh-btn-outline {
+  color: var(--ink-main);
+  background: #fff;
+}
+
+.eh-shell .eh-btn-outline:hover,
+.eh-shell a.eh-btn-outline:hover {
+  color: var(--accent);
+}
+
+.eh-shell .eh-text-cta,
+.eh-shell a.eh-text-cta {
+  color: var(--accent);
+}
+
+.eh-shell .eh-filter-pills a.is-active,
+.eh-shell .eh-color-btn.is-active,
+.eh-shell .eh-trend-rank,
+.eh-shell .eh-discount-badge,
+.eh-shell .eh-rank-badge,
+.eh-shell .eh-badge-count {
+  color: #fff;
+}
+
+.eh-shell .eh-hover-add:hover,
+.eh-shell .eh-mini-add:hover,
+.eh-shell .eh-split-chip button:hover,
+.eh-shell .eh-flip-btn:hover,
+.eh-shell .eh-book-side-flip:hover,
+.eh-shell .eh-book-arrow:hover {
+  color: #fff;
+}
