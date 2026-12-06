@@ -12,16 +12,14 @@ export default function HomePage() {
 
       <main>
         <section className="rp-intro rp-wrap">
-          <div className="rp-intro-label"><span className="rp-dot" /> PERSONAL PROJECT <span className="rp-label-line" /> MD를 향한 기록</div>
+          <div className="rp-intro-label"><span className="rp-dot" /> 개인 리뉴얼 프로젝트</div>
           <div className="rp-intro-main">
-            <div><h1>상품을 보는 시선에서<br /><em>페이지를 다시 만들다.</em></h1><p>MD를 향한 관심을 바탕으로 기존 사이트와 상품 페이지를 살펴보고,<br />더 이해하기 쉽고 매력적인 모습으로 재구성하는 개인 프로젝트입니다.</p><a className="rp-main-link" href="#projects">프로젝트 살펴보기 <span aria-hidden="true">↓</span></a></div>
-            <div className="rp-intro-side"><span>OBSERVE<br />RETHINK<br />REDESIGN<span className="rp-orange">.</span></span><p>관찰하고, 고민하고,<br />더 나은 경험으로 만들어가는 과정.</p></div>
+            <div><h1>상품을 새롭게 보고,<br /><em>페이지를 다시 만듭니다.</em></h1><p>MD를 향한 관심으로 사이트와 상품 페이지를 살펴보고,<br />고객이 더 쉽게 이해하고 둘러볼 수 있도록 재구성합니다.</p></div>
           </div>
-          <div className="rp-intro-bottom"><span>브랜드와 상품을 바라보는 나만의 연습</span><span>WEB & PRODUCT PAGE RENEWAL</span></div>
         </section>
 
         <section className="rp-projects rp-wrap" id="projects">
-          <div className="rp-section-head"><div><p className="rp-kicker">SELECTED PROJECTS <span>({String(projects.length).padStart(2, '0')})</span></p><h2>작업한 프로젝트</h2><p>사이트와 상품을 새로운 시선으로 바라본 기록입니다.</p></div><span className="rp-head-note">계속해서 새로운 프로젝트를 채워갑니다.</span></div>
+          <div className="rp-section-head"><div><p className="rp-kicker">PROJECTS <span>({String(projects.length).padStart(2, '0')})</span></p><h2>리뉴얼 프로젝트</h2></div><span className="rp-head-note">직접 살펴보고 새롭게 구성한 작업</span></div>
           {projects.length === 0 ? <div className="rp-empty">첫 번째 프로젝트를 준비하고 있습니다.</div> : <div className="rp-project-list">{projects.map((project, index) => <article className="rp-project-card" key={project.href}><a className="rp-project-visual" href={project.href} aria-label={`${project.title} 프로젝트 보기`}>{project.image && <img src={project.image} alt="" loading="lazy" />}<span className="rp-project-visual-label">개인 리뉴얼 프로젝트</span></a><div className="rp-project-info"><div className="rp-project-meta"><span>PROJECT {String(index + 1).padStart(2, '0')}</span><span>{project.category}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="rp-project-bottom"><span>{project.originalUrl && <a className="rp-original-link" href={project.originalUrl} target="_blank" rel="noreferrer">원본 사이트 보기 ↗</a>}</span><a className="rp-view-project" href={project.href}>프로젝트 보기 <span aria-hidden="true">↗</span></a></div></div></article>)}</div>}
         </section>
 
