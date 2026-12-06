@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>페이지 이동 중 | RE:PAGE</title>
+  <script>
+    (function () {
+      var base = '/Renewal_Page_Project/';
+      var path = window.location.pathname;
+      if (path === base + 'ehseight' || path.indexOf(base + 'ehseight/') === 0) {
+        var destination = path + window.location.search + window.location.hash;
+        window.location.replace(base + '?route=' + encodeURIComponent(destination));
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p>페이지를 찾을 수 없습니다. <a href="/Renewal_Page_Project/">프로젝트 목록으로 돌아가기</a></p>
+</body>
+</html>
