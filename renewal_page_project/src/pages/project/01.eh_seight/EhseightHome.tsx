@@ -60,13 +60,13 @@ export default function EhseightHome() {
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
 
-  const parts = pathname.split('/').filter(Boolean).slice(1)
+  const parts = pathname.slice(ROOT_PATH.length).split('/').filter(Boolean)
   const isHome = parts.length === 0
 
   const navigate = (to: string, e?: React.MouseEvent) => {
     if (e) e.preventDefault()
     if (to === '/') {
-      window.location.href = '/'
+      window.location.href = import.meta.env.BASE_URL
       return
     }
     if (to.startsWith('#')) {
@@ -634,7 +634,7 @@ function SidebarContent({
             유튜브
           </a>
         </div>
-        <a className="eh-back-project" href="/" onClick={(e) => onNavigate('/', e)}>
+        <a className="eh-back-project" href={import.meta.env.BASE_URL} onClick={(e) => onNavigate('/', e)}>
           ← 프로젝트 목록으로
         </a>
       </div>
@@ -997,7 +997,7 @@ function MainMagazineView({
       <section id="anchor1" className="eh-mag-cover">
         <div
           className="eh-mag-cover-bg"
-          style={{ backgroundImage: `url(/ehseight/look1.png)` }}
+          style={{ backgroundImage: `url(${import.meta.env.BASE_URL}ehseight/look1.png)` }}
           role="img"
           aria-label="에세잇 2026 겨울호 표지 화보"
         />
@@ -1466,7 +1466,7 @@ function AboutView({ onNavigate }: { onNavigate: (to: string, e?: React.MouseEve
         <p>편안함과 페미닌한 무드가 자연스럽게 공존하는 데일리룩을 제안합니다.</p>
       </div>
       <div className="eh-about-card">
-        <img src="/ehseight/look1.png" alt="에세잇 브랜드 화보" />
+        <img src={`${import.meta.env.BASE_URL}ehseight/look1.png`} alt="에세잇 브랜드 화보" />
         <div>
           <span className="eh-overline">편집장의 편지</span>
           <h2>좋아하는 옷을 입는 것만으로 충분한 하루</h2>
@@ -1930,7 +1930,7 @@ function Footer({ onNavigate }: { onNavigate: (to: string, e?: React.MouseEvent)
             <a href={`${ROOT_PATH}/about`} onClick={(e) => onNavigate(`${ROOT_PATH}/about`, e)}>브랜드 소개</a>
             <a href={`${ROOT_PATH}/community/faq`} onClick={(e) => onNavigate(`${ROOT_PATH}/community/faq`, e)}>이용안내</a>
             <a href={`${ROOT_PATH}/community/notice`} onClick={(e) => onNavigate(`${ROOT_PATH}/community/notice`, e)}>개인정보처리방침</a>
-            <a href="/" onClick={(e) => onNavigate('/', e)}>프로젝트 목록</a>
+            <a href={import.meta.env.BASE_URL} onClick={(e) => onNavigate('/', e)}>프로젝트 목록</a>
           </div>
           <p>
             <strong>고객센터</strong> 010-3385-5834 · 평일 11:00 - 17:00 · 이메일 sssohyun0311@gmail.com
