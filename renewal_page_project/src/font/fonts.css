@@ -1,0 +1,41 @@
+/* Noto Sans KR — 프로젝트에 포함된 로컬 폰트 등록
+   사용 굵기만 등록해 불필요한 다운로드를 줄입니다. (각 파일 약 6MB) */
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./Noto_Sans_KR/NotoSansKR-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./Noto_Sans_KR/NotoSansKR-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./Noto_Sans_KR/NotoSansKR-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./Noto_Sans_KR/NotoSansKR-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./Noto_Sans_KR/NotoSansKR-Bold.ttf') format('truetype');
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}

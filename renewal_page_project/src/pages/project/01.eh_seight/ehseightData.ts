@@ -1350,8 +1350,8 @@ export const SEASON_LOOKBOOK_CHAPTERS: SeasonChapter[] = [
     chapterNum: '제1장',
     subtitle: '따스한 햇살과 설레는 첫 레이어드',
     essay: '무거운 외투를 벗고 화사한 아이보리와 부드러운 니트 결로 계절의 시작을 여는 봄의 기록.',
-    themeBg: '#fdf9f6',
-    themeAccent: '#8c5368',
+    themeBg: '#fcf8f2',
+    themeAccent: '#a68868',
     coverImage: `${import.meta.env.BASE_URL}ehseight/look1.png`,
     items: [
       {
@@ -1383,7 +1383,7 @@ export const SEASON_LOOKBOOK_CHAPTERS: SeasonChapter[] = [
     chapterNum: '제2장',
     subtitle: '간결한 비율과 여유로운 실내의 오후',
     essay: '가볍고 정돈된 라인으로 시원한 비율을 살리고, 냉방이 강한 실내와 간절기까지 우아하게 이어지는 컬렉션.',
-    themeBg: '#f8fafb',
+    themeBg: '#faf6f0',
     themeAccent: '#4a6670',
     coverImage: `${import.meta.env.BASE_URL}ehseight/look2.png`,
     items: [
@@ -1449,8 +1449,8 @@ export const SEASON_LOOKBOOK_CHAPTERS: SeasonChapter[] = [
     chapterNum: '제4장',
     subtitle: '포근한 온기와 부하지 않은 겨울 실루엣',
     essay: '도톰한 울 니트와 양털 퍼, 코듀로이와 속기모까지. 추운 계절에도 둔탁하지 않고 나답게 빛나는 에세잇의 겨울 해답.',
-    themeBg: '#f9f6f7',
-    themeAccent: '#542c3b',
+    themeBg: '#faf5ee',
+    themeAccent: '#9c7d5c',
     coverImage: `${import.meta.env.BASE_URL}ehseight/look3.png`,
     items: [
       {
