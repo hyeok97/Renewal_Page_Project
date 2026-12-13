@@ -9,7 +9,18 @@
       (function () {
         var base = '%BASE_URL%';
         var route = new URLSearchParams(window.location.search).get('route');
-        if (route && (route === base + 'ehseight' || route.indexOf(base + 'ehseight/') === 0 || route.indexOf(base + 'ehseight?') === 0 || route.indexOf(base + 'ehseight#') === 0)) {
+        var slugs = ['ehseight', 'camping'];
+        if (
+          route &&
+          slugs.some(function (slug) {
+            return (
+              route === base + slug ||
+              route.indexOf(base + slug + '/') === 0 ||
+              route.indexOf(base + slug + '?') === 0 ||
+              route.indexOf(base + slug + '#') === 0
+            );
+          })
+        ) {
           window.history.replaceState(null, '', route);
         }
       })();
